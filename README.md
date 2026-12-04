@@ -2,7 +2,7 @@
 
 A personal portfolio website showcasing my technical skills, Java development projects, education, achievements, certifications and professional contact information.
 
-**Live site:** _add your deployed URL here after publishing (see Deployment below)._
+**Live site:** [https://pradeepjadhav80.github.io/portfolio-main/](https://pradeepjadhav80.github.io/portfolio-main/)
 
 ## Developer
 
@@ -64,7 +64,7 @@ The site deploys automatically through `.github/workflows/deploy.yml` on every p
 3. Push to `main`; the workflow publishes the site.
 4. To use a custom domain, add a `CNAME` file containing your domain and configure it under **Settings → Pages**.
 
-After deploying, set your live URL in `index.html` (`og:url` and `<link rel="canonical">`).
+The canonical URL and Open Graph URLs in `index.html` are already set to the live GitHub Pages URL above.
 
 ## Resume
 
