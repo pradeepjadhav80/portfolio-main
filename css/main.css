@@ -795,6 +795,66 @@ h6 {
   background-image: url("../img/icon/factory.png");
 }
 
+/*Icons - Java Technologies, Core Concepts & Additional Tools */
+
+#skills .container .div-card .python {
+  background-image: url("../img/icon/python.svg");
+}
+#skills .container .div-card .bootstrap {
+  background-image: url("../img/icon/bootstrap.svg");
+}
+#skills .container .div-card .spring {
+  background-image: url("../img/icon/spring.svg");
+}
+#skills .container .div-card .flyway {
+  background-image: url("../img/icon/flyway.svg");
+}
+#skills .container .div-card .github {
+  background-image: url("../img/icon/github.png");
+}
+#skills .container .div-card .collections {
+  background-image: url("../img/icon/badge-collections.svg");
+}
+#skills .container .div-card .jdbc {
+  background-image: url("../img/icon/badge-jdbc.svg");
+}
+#skills .container .div-card .jsp {
+  background-image: url("../img/icon/badge-jsp.svg");
+}
+#skills .container .div-card .servlets {
+  background-image: url("../img/icon/badge-servlets.svg");
+}
+#skills .container .div-card .plsql {
+  background-image: url("../img/icon/badge-plsql.svg");
+}
+#skills .container .div-card .oop {
+  background-image: url("../img/icon/badge-oop.svg");
+}
+#skills .container .div-card .dsa {
+  background-image: url("../img/icon/badge-dsa.svg");
+}
+#skills .container .div-card .threading {
+  background-image: url("../img/icon/badge-threading.svg");
+}
+#skills .container .div-card .mvc {
+  background-image: url("../img/icon/badge-mvc.svg");
+}
+#skills .container .div-card .rest-api {
+  background-image: url("../img/icon/badge-rest.svg");
+}
+#skills .container .div-card .debugging {
+  background-image: url("../img/icon/badge-debug.svg");
+}
+
+/* Profile icons - Achievements */
+
+.col3 .leetcode {
+  background-image: url("../img/icon/leetcode.svg");
+}
+.col3 .hackerrank {
+  background-image: url("../img/icon/hackerrank.svg");
+}
+
 .card-buttons {
   display: flex;
   align-items: center;

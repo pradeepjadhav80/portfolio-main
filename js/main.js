@@ -780,9 +780,10 @@ setTimeout(() => {
   new Typewriter(".typing-text", {
     strings: [
       "Java Developer",
+      "Backend Developer",
+      "Information Technology Student",
+      "Full Stack Web Developer",
       "Problem Solver",
-      "IoT Enthusiast",
-      "AI Explorer",
     ],
     autoStart: true,
     loop: true,
@@ -794,7 +795,7 @@ setTimeout(() => {
 // Preloader text handling
 
 new Typewriter(".loading-text", {
-  strings: ["Omkar Is Thinking..."],
+  strings: ["Pradeep Is Thinking..."],
   autoStart: true,
   delay: 50,
   cursor: "|",
@@ -845,13 +846,32 @@ VanillaTilt.init(document.querySelector(".bio-img"), {
 
 // Contact form status handling
 
+// Paste your own Formspree endpoint here to enable the form, e.g.
+// var FORMSPREE_ENDPOINT = "https://formspree.io/f/abcdwxyz";
+// While this is empty, submissions are blocked and visitors are pointed to email.
+var FORMSPREE_ENDPOINT = "";
+
+var CONTACT_EMAIL = "jadhavpradeep9080@gmail.com";
+
 var form = document.getElementById("contact-form");
 
 async function handleSubmit(event) {
   event.preventDefault();
-  var status = document.getElementById("status");
+
+  if (!FORMSPREE_ENDPOINT) {
+    swal({
+      title: "Form Not Connected Yet",
+      text:
+        "The contact form is not connected to a mailbox yet. Please write to me directly at " +
+        CONTACT_EMAIL +
+        ".",
+      icon: "info",
+    });
+    return;
+  }
+
   var data = new FormData(event.target);
-  fetch(event.target.action, {
+  fetch(FORMSPREE_ENDPOINT, {
     method: form.method,
     body: data,
     headers: {
@@ -859,6 +879,9 @@ async function handleSubmit(event) {
     },
   })
     .then((response) => {
+      if (!response.ok) {
+        throw new Error("Submission failed with status " + response.status);
+      }
       swal({
         title: "Thank You!",
         text: "Your message sent successfully. I'll get back to you soon!",
@@ -869,10 +892,12 @@ async function handleSubmit(event) {
     .catch((error) => {
       swal({
         title: "Oops!",
-        text: "There was a problem with sending the message. Please refresh the page and try again later.",
+        text:
+          "There was a problem with sending the message. Please email me directly at " +
+          CONTACT_EMAIL +
+          ".",
         icon: "error",
       });
-      form.reset();
     });
 }
 form.addEventListener("submit", handleSubmit);
@@ -881,114 +906,35 @@ form.addEventListener("submit", handleSubmit);
 
 const projectData = [
   {
-    title: "Expense Tracker",
+    title: "RSCOE E&TC Media Sharing Platform",
     subTitle:
-      "Full-stack financial analytics platform with dual authentication and real-time analytics.",
-    thumbnail: "img/thumbnails/expanse-tracker.png",
+      "Role-based media sharing platform for students, faculty and administrators.",
+    thumbnail: "img/thumbnails/media-sharing-platform.webp",
     description:
-      "Built a full-stack Java JSP/Servlet web app with Hibernate ORM and PostgreSQL for personal finance management. Implemented Firebase Google Sign-In & classic login with secure session handling and RESTful backend. Designed analytics dashboard with spending insights, responsive Bootstrap UI, and offline-ready PWA deployment. Handles 500+ daily transactions with <700ms response time.",
-    techStack: ["Java Servlets", "JSP", "Hibernate", "PostgreSQL"],
-    githubURL: "https://github.com/kshirsagar-omkar/Expanse-Tracker",
-    srcURL: "https://expanse-tracker-z80u.onrender.com",
+      "Role-based media sharing platform for students, faculty and administrators, with media uploads, project sharing, assignments, faculty review and marks tracking. Layered MVC using DAO, Factory and Singleton patterns; PostgreSQL indexing and Hibernate pagination for 1000+ records.\n\nNovember 2025 – December 2025",
+    techStack: ["Java", "JSP", "Servlets", "Hibernate ORM", "PostgreSQL", "Firebase Auth", "MVC"],
+    srcURL: "https://entc.jspmrscoe.edu.in/",
   },
   {
-    title: "QuizKar Platform",
+    title: "Real Estate Web Application",
     subTitle:
-      "Secure quiz and study plan platform with real-time leaderboards and analytics.",
-    thumbnail: "img/thumbnails/quizkar.png",
+      "Role-based real estate platform for administrators, sellers and buyers.",
+    thumbnail: "img/thumbnails/real-estate-application.webp",
     description:
-      "Developed a scalable LMS featuring quizzes, study plans, leaderboards, and performance analytics using Java Servlets, JSP, PostgreSQL. Applied MVC architecture with DAO & Service layers, role-based access control, and Dockerized deployment. Enhanced user engagement through analytics visualization and progress tracking. 1,000+ quiz attempts handled with 86% test coverage.",
-    techStack: ["Java Servlets", "JSP", "PostgreSQL", "Docker"],
-    githubURL: "https://github.com/kshirsagar-omkar/QuizKar",  
-    srcURL: "https://quizkar.onrender.com",
+      "Role-based real estate platform for administrators, sellers and buyers with secure Firebase Authentication. 5+ CRUD modules for property listings, user management, search, filtering and verification, built on layered MVC with DAO and Service layers.\n\nJanuary 2026 – February 2026",
+    techStack: ["Java", "JSP", "Servlets", "Hibernate ORM", "MySQL", "Firebase Auth", "MVC"],
+    srcURL: "https://realestatewebapp-3wn5.onrender.com/",
   },
   {
-    title: "Home Automation System",
+    title: "Student Management System",
     subTitle:
-      "Arduino & ESP32-based IoT system for Bluetooth-enabled smart device control.",
-    thumbnail: "img/thumbnails/home-automation.png",
+      "Web-based system managing student records with CRUD operations.",
+    thumbnail: "img/thumbnails/student-management-system.webp",
     description:
-      "Created an Arduino & ESP32-based IoT system for Bluetooth-enabled smart device control and scheduling. Achieved <500ms response time across 20+ appliances with reliable wireless communication. Comprehensive ESP32 project suite including sensor systems, radar detection, and traffic signals.",
-    techStack: ["ESP32", "Arduino", "C/C++", "IoT"],
-    githubURL: "https://github.com/kshirsagar-omkar/Arduino_esp32",
-    srcURL: "https://github.com/kshirsagar-omkar/Arduino_esp32",
+      "Web-based Student Management System managing 500+ student records through CRUD operations. Normalized PostgreSQL database, server-side validation for data consistency and integrity, and a responsive JSP and Bootstrap interface.\n\nSeptember 2025 – October 2025",
+    techStack: ["Java", "JDBC", "JSP", "Servlets", "PostgreSQL", "Bootstrap"],
+    srcURL: "https://student-managment-system-mssd.onrender.com/",
   },
-  {
-    title: "Advanced Java Enterprise Suite",
-    subTitle:
-      "Comprehensive collection of enterprise Java applications covering JDBC, Servlets, and more.",
-    thumbnail: "img/thumbnails/advance-java-ee.png",
-    description:
-      "Comprehensive collection of enterprise Java applications covering JDBC, Servlets, Multithreading, OTP systems, and custom Tomcat implementation. Features 15+ modules with secure OTP authentication and enterprise-grade architecture.",
-    techStack: ["Java EE", "JDBC", "Servlets", "Multithreading"],
-    githubURL: "https://github.com/kshirsagar-omkar/EE_JAVA_Adv",
-    srcURL: "https://github.com/kshirsagar-omkar/QuizKar",
-  },
-  {
-    title: "Hibernate Framework Mastery",
-    subTitle:
-      "Complete Hibernate ORM implementation with 30+ assignments.",
-    thumbnail: "img/thumbnails/hibernate.png",
-    description:
-      "Complete Hibernate ORM implementation with 30+ assignments covering CRUD operations, HQL, pagination, filters, and association mappings using MySQL and PostgreSQL.",
-    techStack: ["Hibernate", "MySQL", "PostgreSQL"],
-    githubURL: "https://github.com/kshirsagar-omkar/HibernetFramework",
-    srcURL: "https://github.com/kshirsagar-omkar/HibernetFrameworkr",
-  },
-  {
-    title: "Money Management System",
-    subTitle:
-      "Personal finance management web application built in Go with MVC architecture.",
-    thumbnail: "img/thumbnails/money-management.png",
-    description:
-      "Personal finance management web application built in Go with MVC architecture. Features RESTful APIs, transaction tracking, and financial reporting.",
-    techStack: ["Go", "MVC", "REST APIs"],
-    githubURL: "https://github.com/kshirsagar-omkar/GoLang/tree/main/Project_MoneyManagement",
-    srcURL: "https://www.linkedin.com/posts/omkar-kshirsagar21_golang-webdevelopment-projectshowcase-activity-7215066381002674176-ShxV",
-  },
-  {
-    title: "Tic Tac Toe Game",
-    subTitle:
-      "Interactive Java GUI-based two-player Tic Tac Toe game with win detection logic.",
-    thumbnail: "img/thumbnails/tic-tac-toe.png",
-    description:
-      "Developed a desktop-based Tic Tac Toe game using Java Swing with event-driven programming. Implemented real-time win/draw detection, turn-based logic, dynamic board reset, and responsive UI components. Designed clean modular structure with separation of game logic and UI handling.",
-    techStack: ["Java", "Swing", "OOP", "Event Handling"],
-    githubURL: "https://github.com/kshirsagar-omkar/SE_JAVA_core/tree/main/01_JAVA_intelliJ_IDEA/04GUI/04TicTacToe",
-    srcURL: "https://www.linkedin.com/posts/omkar-kshirsagar21_just-launched-a-new-project-i-built-a-activity-7257645510415552512-EN5n",
-  },
-  {
-    title: "Flipy Bird Game",
-    subTitle:
-      "Java GUI-based arcade game inspired by Flappy Bird with physics simulation.",
-    thumbnail: "img/thumbnails/flipy-bird.png",
-    description:
-      "Built a Flappy Bird-inspired arcade game using Java Swing and AWT. Implemented gravity mechanics, collision detection, score tracking, and smooth animation using timers and game loops. Focused on object-oriented design principles and real-time rendering for an engaging desktop gameplay experience.",
-    techStack: ["Java", "Swing", "AWT", "Game Loop"],
-    githubURL: "https://github.com/kshirsagar-omkar/FlappyBird-JAVA",
-    srcURL: "https://www.linkedin.com/posts/omkar-kshirsagar21_corejava-swing-mvcarchitecture-activity-7270513303267811328-6c7Zr",
-  },
-  // {
-  //   title: "DSA Problem Solutions",
-  //   subTitle:
-  //     "520+ LeetCode solutions and multi-language DSA implementations.",
-  //   thumbnail: "img/projects-default.jpg",
-  //   description:
-  //     "Multi-language implementation of fundamental data structures and algorithms in C, C++, and Java. Comprehensive collection for interview preparation. 520+ LeetCode problems solved, ranked among top 10% globally.",
-  //   techStack: ["Java", "C", "C++"],
-  //   srcURL: "https://github.com/kshirsagar-omkar",
-  // },
-  // {
-  //   title: "Core Java Fundamentals Suite",
-  //   subTitle:
-  //     "Comprehensive Java learning workspace covering core OOP concepts and GUI.",
-  //   thumbnail: "img/projects-default.jpg",
-  //   description:
-  //     "Comprehensive Java learning workspace covering core programming concepts, OOP design, GUI development including TicTacToe game using Java Swing.",
-  //   techStack: ["Core Java", "Swing", "OOP"],
-  //   srcURL: "https://github.com/kshirsagar-omkar",
-  // },
-  // Add more objects for additional projectData here
 ];
 
 loadContent(projectData);
@@ -1005,6 +951,14 @@ function loadContent(projectData) {
     const techStackData = data.techStack
       .map((tech) => `<span class="stack-badge">${tech}</span>`)
       .join(" ");
+    const buttons = [
+      data.githubURL
+        ? `<a href="${data.githubURL}" target="_blank" class="card-btn" style="float: right; height: 2.35rem; color: #fff; background-color: #68d372; padding: .375rem .75rem; border-radius: .25rem;"><i class="fa-regular fa-file-code"></i>Source Code</a>`
+        : "",
+      data.srcURL
+        ? `<a href="${data.srcURL}" target="_blank" class="card-btn" style="float: right; color: #fff; background-color: #68d372; padding: .375rem .75rem; border-radius: .25rem;"><i class="fa-solid fa-display"></i>View Demo</a>`
+        : "",
+    ].join("");
     const elem = document.createElement("div");
     elem.classList.add("project-card");
     elem.style.setProperty("--rotation", data.rotation + "deg");
@@ -1016,8 +970,7 @@ function loadContent(projectData) {
        <div class='content'>{description}</div>
        <div class='technologies'>Tech Stack: ${techStackData}</div>
        <div class="card-buttons">
-          <a href="{githubURL}" target="_blank" class="card-btn" style="float: right; height: 2.35rem; color: #fff; background-color: #68d372; padding: .375rem .75rem; border-radius: .25rem;"><i class="fa-regular fa-file-code"></i>Source Code</a>
-          <a href="{srcURL}" target="_blank" class="card-btn" style="float: right; color: #fff; background-color: #68d372; padding: .375rem .75rem; border-radius: .25rem;"><i class="fa-solid fa-display"></i>View Demo</a>
+          ${buttons}
       </div>`,
       data
     );
@@ -1138,7 +1091,7 @@ function loadContent(projectData) {
 async function getRepoList() {
   try {
     const response = await fetch(
-      "https://api.github.com/users/kshirsagar-omkar/repos"
+      "https://api.github.com/users/pradeepjadhav80/repos"
     );
     const data = await response.json();
     return data;
