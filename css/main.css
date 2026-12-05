@@ -536,8 +536,19 @@ h6 {
   mask-repeat: no-repeat;
   -webkit-mask-size: contain;
   mask-size: contain;
+  /* mask-position defaults to 0% 0% (top left); pin it to the centre so the
+     shattered window always lands on the portrait instead of the top edge. */
+  -webkit-mask-position: center;
+  mask-position: center;
   border-radius: 4px;
   cursor: grab;
+}
+
+/* Fallback: if the portrait cannot be loaded, drop the shattered mask so the
+   complete photograph is shown instead of an empty masked area. */
+#intro .img img.hero-unmasked {
+  -webkit-mask: none;
+  mask: none;
 }
 
 #about {

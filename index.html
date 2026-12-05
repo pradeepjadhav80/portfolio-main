@@ -46,7 +46,7 @@
     integrity="sha384-KyZXEAg3QhqLMpG8r+8fhAXLRk2vvoC2f3B09zVXn8CA5QIVfZOJ3BCsw2P0p/We" crossorigin="anonymous" />
   <link rel="stylesheet" href="https://use.typekit.net/rrg4put.css" />
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=3" />
+  <link rel="stylesheet" href="css/main.css?v=4" />
   <link rel="stylesheet" href="css/projects.css?v=2" />
 </head>
 
@@ -135,8 +135,19 @@
             <a class="scroll noselect" onclick="toAbout()">Scroll Down</a>
           </div>
           <div class="img">
-            <img onContextMenu="return false;" loading="lazy" class="intro-img" src="img/photo-intro.webp"
-              alt="Pradeep Jadhav" />
+            <img onContextMenu="return false;" class="intro-img" src="img/photo-intro.webp?v=2"
+              alt="Pradeep Jadhav" decoding="async" />
+            <script>
+              // Fallback: if the portrait fails to load, drop the shattered mask so the
+              // complete photograph is displayed instead of an empty masked area.
+              (function () {
+                var hero = document.querySelector("#intro .intro-img");
+                if (!hero) return;
+                var revealFull = function () { hero.classList.add("hero-unmasked"); };
+                hero.addEventListener("error", revealFull);
+                if (hero.complete && hero.naturalWidth === 0) revealFull();
+              })();
+            </script>
           </div>
         </div>
       </section>
