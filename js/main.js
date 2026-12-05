@@ -854,10 +854,61 @@ var FORMSPREE_ENDPOINT = "";
 var CONTACT_EMAIL = "jadhavpradeep9080@gmail.com";
 
 var form = document.getElementById("contact-form");
+var submitButton = form ? form.querySelector('button[type="submit"]') : null;
+var submitButtonMarkup = submitButton ? submitButton.innerHTML : "";
+var isSubmitting = false;
+
+function setSubmitting(state) {
+  isSubmitting = state;
+  if (!submitButton) return;
+  submitButton.disabled = state;
+  submitButton.setAttribute("aria-busy", state ? "true" : "false");
+  submitButton.innerHTML = state
+    ? '<i class="fa-solid fa-circle-notch fa-spin fa-lg"></i> Sending…'
+    : submitButtonMarkup;
+}
+
+function showFormError(message, title) {
+  swal({ title: title || "Oops!", text: message, icon: "error" });
+}
 
 async function handleSubmit(event) {
   event.preventDefault();
 
+  // Prevent duplicate submissions (and double clicks while a request is in flight).
+  if (isSubmitting) return;
+
+  // Spam trap: people never fill this in, bots do. Drop silently, send nothing.
+  var honey = form.querySelector('input[name="_gotcha"]');
+  if (honey && honey.value.trim() !== "") return;
+
+  // Required fields (native HTML validation) plus whitespace-only input.
+  var required = form.querySelectorAll("input[required], textarea[required]");
+  for (var i = 0; i < required.length; i++) {
+    if (required[i].value.trim() === "") {
+      required[i].value = "";
+      required[i].focus();
+      required[i].reportValidity();
+      return;
+    }
+  }
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+
+  // Visitor e-mail format.
+  var emailField = form.querySelector('input[name="email"]');
+  if (emailField && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailField.value.trim())) {
+    showFormError(
+      "That e-mail address doesn't look right. Please check it and try again.",
+      "Check your e-mail"
+    );
+    emailField.focus();
+    return;
+  }
+
+  // Without an endpoint nothing can be delivered, so never claim success.
   if (!FORMSPREE_ENDPOINT) {
     swal({
       title: "Form Not Connected Yet",
@@ -870,37 +921,50 @@ async function handleSubmit(event) {
     return;
   }
 
-  var data = new FormData(event.target);
-  fetch(FORMSPREE_ENDPOINT, {
-    method: form.method,
-    body: data,
-    headers: {
-      Accept: "application/json",
-    },
-  })
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error("Submission failed with status " + response.status);
-      }
-      swal({
-        title: "Thank You!",
-        text: "Your message sent successfully. I'll get back to you soon!",
-        icon: "success",
-      });
-      form.reset();
-    })
-    .catch((error) => {
-      swal({
-        title: "Oops!",
-        text:
-          "There was a problem with sending the message. Please email me directly at " +
-          CONTACT_EMAIL +
-          ".",
-        icon: "error",
-      });
+  setSubmitting(true);
+  try {
+    var response = await fetch(FORMSPREE_ENDPOINT, {
+      method: "POST",
+      body: new FormData(form),
+      headers: {
+        Accept: "application/json",
+      },
     });
+
+    if (!response.ok) {
+      var detail = "";
+      try {
+        var payload = await response.json();
+        if (payload && payload.errors && payload.errors.length) {
+          detail = payload.errors
+            .map(function (error) {
+              return error.message;
+            })
+            .join(" ");
+        }
+      } catch (parseError) {
+        /* response was not JSON - fall back to the status code */
+      }
+      throw new Error(detail || "Submission failed with status " + response.status);
+    }
+
+    form.reset();
+    swal({
+      title: "Thank You!",
+      text: "Your message sent successfully. I'll get back to you soon!",
+      icon: "success",
+    });
+  } catch (error) {
+    showFormError(
+      "There was a problem sending your message. Please try again, or e-mail me directly at " +
+        CONTACT_EMAIL +
+        "."
+    );
+  } finally {
+    setSubmitting(false);
+  }
 }
-form.addEventListener("submit", handleSubmit);
+if (form) form.addEventListener("submit", handleSubmit);
 
 // projects section
 

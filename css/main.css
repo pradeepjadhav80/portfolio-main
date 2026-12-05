@@ -1059,6 +1059,23 @@ h6 {
   transform: scale(98%);
 }
 
+/* Disabled state while a message is being sent (prevents duplicate submits). */
+.btn-send-message[disabled] {
+  opacity: 0.75;
+  cursor: wait !important;
+  pointer-events: none !important;
+}
+
+/* Spam trap: kept out of view and unfocusable for real visitors. */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 #contact #contact-form input,
 #contact #contact-form textarea {
   background-color: transparent;
