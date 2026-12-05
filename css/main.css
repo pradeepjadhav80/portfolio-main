@@ -584,16 +584,6 @@ h6 {
 
 #bio .bio {
   padding: 0px;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
 }
 
 #bio h2 {
@@ -603,23 +593,17 @@ h6 {
 
 #bio .img {
   position: relative;
-  top: 0;
-  width: clamp(200px, 58vw, 240px);
-  max-width: 100%;
-  margin: 0 auto 28px;
-  padding: 0;
+  top: 20px;
+  padding: 0 50px;
 }
 
 #bio .img .bio-img {
   position: relative;
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 3;
-  -o-object-fit: cover;
-  object-fit: cover;
+  max-width: 260px;
   cursor: grab;
-  margin-bottom: 0;
+  margin: 0 auto 25px;
   border-left: 5px solid #68d372;
   border-radius: 8px;
 }
@@ -629,9 +613,7 @@ h6 {
 }
 
 #bio .text {
-  padding: 0 0 20px;
-  width: 100%;
-  min-width: 0;
+  padding: 20px;
 }
 
 #skills {
@@ -1410,7 +1392,7 @@ footer .support ul li a:hover {
   }
 
   #bio .img {
-    padding: 0;
+    padding: 0 20px;
   }
 
   #bio .img .bio-img {
@@ -1539,32 +1521,8 @@ footer .support ul li a:hover {
     top: 75%;
   }
 
-  /* Biography: two balanced columns from tablet up, photo left / text right */
-  .bio {
-    -webkit-box-orient: horizontal;
-    -webkit-box-direction: normal;
-    -ms-flex-direction: row;
-    flex-direction: row;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
-    align-items: center;
-    gap: 40px;
-  }
-
-  .bio .img {
-    -webkit-box-flex: 0;
-    -ms-flex: 0 0 220px;
-    flex: 0 0 220px;
-    width: 220px;
-    margin: 0;
-  }
-
   #bio .text {
-    width: auto;
-    -webkit-box-flex: 1;
-    -ms-flex: 1 1 auto;
-    flex: 1 1 auto;
-    padding: 0;
+    padding-left: 50px;
   }
 
   #skills .container .div-card {
@@ -1942,7 +1900,7 @@ footer .support ul li a:hover {
   }
 
   #bio .img .bio-img {
-    margin-top: 0;
+    margin-top: 20px;
   }
 
   #bio h2 {
@@ -2001,18 +1959,11 @@ footer .support ul li a:hover {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
-    align-items: center;
-    gap: 52px;
   }
 
   .bio .img {
-    -webkit-box-flex: 0;
-    -ms-flex: 0 0 290px;
-    flex: 0 0 290px;
-    width: 290px;
-    margin-bottom: 0;
+    width: 50%;
+    margin-bottom: 50px;
   }
 
   #bio .img .bio-img {
@@ -2023,10 +1974,7 @@ footer .support ul li a:hover {
 
   .bio .text {
     z-index: 5;
-    width: auto;
-    -webkit-box-flex: 1;
-    -ms-flex: 1 1 auto;
-    flex: 1 1 auto;
+    width: 50%;
   }
 
   .bio .text .section-title {
@@ -2153,16 +2101,6 @@ footer .support ul li a:hover {
     font-size: 3rem;
   }
 
-  .bio {
-    gap: 56px;
-  }
-
-  .bio .img {
-    -ms-flex: 0 0 300px;
-    flex: 0 0 300px;
-    width: 300px;
-  }
-
   .contact-title {
     font-size: 3rem;
   }
@@ -2221,5 +2159,79 @@ footer .support ul li a:hover {
 
   .to-top i {
     color: #68d372;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Biography: two-column layout, photo LEFT / text RIGHT.
+   Appended last on purpose. The earlier `.bio { flex-direction: row }`
+   rules (class specificity 0-1-0) never applied because the base rule
+   `#bio .bio { flex-direction: column }` (1-1-0) outranks them, which is
+   why the photo kept sitting above the text on desktop.
+   ------------------------------------------------------------------ */
+@media (min-width: 768px) {
+  #bio .bio {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -ms-flex-wrap: nowrap;
+    flex-wrap: nowrap;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    gap: 40px;
+    margin: 0 auto;
+  }
+
+  #bio .img {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 250px;
+    flex: 0 0 250px;
+    width: 250px;
+    max-width: 250px;
+    top: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  #bio .img .bio-img {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0;
+  }
+
+  #bio .text {
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 auto;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    padding: 0;
+  }
+}
+
+@media (min-width: 992px) {
+  #bio .bio {
+    max-width: 1080px;
+    gap: 55px;
+  }
+
+  #bio .img {
+    -ms-flex: 0 0 310px;
+    flex: 0 0 310px;
+    width: 310px;
+    max-width: 310px;
+  }
+
+  #bio .text {
+    max-width: 715px;
   }
 }
