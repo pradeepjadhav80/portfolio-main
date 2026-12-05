@@ -584,6 +584,16 @@ h6 {
 
 #bio .bio {
   padding: 0px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
 }
 
 #bio h2 {
@@ -593,15 +603,23 @@ h6 {
 
 #bio .img {
   position: relative;
-  top: 20px;
-  padding: 0 50px;
+  top: 0;
+  width: clamp(200px, 58vw, 240px);
+  max-width: 100%;
+  margin: 0 auto 28px;
+  padding: 0;
 }
 
 #bio .img .bio-img {
   position: relative;
+  display: block;
   width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  -o-object-fit: cover;
+  object-fit: cover;
   cursor: grab;
-  margin-bottom: 25px;
+  margin-bottom: 0;
   border-left: 5px solid #68d372;
   border-radius: 8px;
 }
@@ -611,7 +629,9 @@ h6 {
 }
 
 #bio .text {
-  padding: 20px;
+  padding: 0 0 20px;
+  width: 100%;
+  min-width: 0;
 }
 
 #skills {
@@ -1390,7 +1410,7 @@ footer .support ul li a:hover {
   }
 
   #bio .img {
-    padding: 0 20px;
+    padding: 0;
   }
 
   #bio .img .bio-img {
@@ -1519,8 +1539,32 @@ footer .support ul li a:hover {
     top: 75%;
   }
 
+  /* Biography: two balanced columns from tablet up, photo left / text right */
+  .bio {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .bio .img {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 220px;
+    flex: 0 0 220px;
+    width: 220px;
+    margin: 0;
+  }
+
   #bio .text {
-    padding-left: 50px;
+    width: auto;
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 auto;
+    flex: 1 1 auto;
+    padding: 0;
   }
 
   #skills .container .div-card {
@@ -1898,7 +1942,7 @@ footer .support ul li a:hover {
   }
 
   #bio .img .bio-img {
-    margin-top: 20px;
+    margin-top: 0;
   }
 
   #bio h2 {
@@ -1957,11 +2001,18 @@ footer .support ul li a:hover {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 52px;
   }
 
   .bio .img {
-    width: 50%;
-    margin-bottom: 50px;
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 290px;
+    flex: 0 0 290px;
+    width: 290px;
+    margin-bottom: 0;
   }
 
   #bio .img .bio-img {
@@ -1972,7 +2023,10 @@ footer .support ul li a:hover {
 
   .bio .text {
     z-index: 5;
-    width: 50%;
+    width: auto;
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 auto;
+    flex: 1 1 auto;
   }
 
   .bio .text .section-title {
@@ -2097,6 +2151,16 @@ footer .support ul li a:hover {
 
   #bio h2 {
     font-size: 3rem;
+  }
+
+  .bio {
+    gap: 56px;
+  }
+
+  .bio .img {
+    -ms-flex: 0 0 300px;
+    flex: 0 0 300px;
+    width: 300px;
   }
 
   .contact-title {
