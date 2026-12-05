@@ -846,10 +846,10 @@ VanillaTilt.init(document.querySelector(".bio-img"), {
 
 // Contact form status handling
 
-// Paste your own Formspree endpoint here to enable the form, e.g.
-// var FORMSPREE_ENDPOINT = "https://formspree.io/f/abcdwxyz";
+// Formspree endpoint (free plan). Submissions are delivered to the mailbox
+// configured for this form in the Formspree dashboard.
 // While this is empty, submissions are blocked and visitors are pointed to email.
-var FORMSPREE_ENDPOINT = "";
+var FORMSPREE_ENDPOINT = "https://formspree.io/f/mppravvv";
 
 var CONTACT_EMAIL = "jadhavpradeep9080@gmail.com";
 

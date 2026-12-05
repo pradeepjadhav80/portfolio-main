@@ -72,7 +72,7 @@ The "Resume" buttons link to `assets/Pradeep_Jadhav_Resume.pdf`. Place your PDF 
 
 ## Contact form
 
-The form submits to Formspree. The endpoint is configured in `js/main.js` via `FORMSPREE_ENDPOINT`; while it is empty, the form is disabled and visitors are directed to email instead.
+The form submits to Formspree. The endpoint is configured in `js/main.js` via `FORMSPREE_ENDPOINT`. Messages are delivered to the mailbox set for that form in the Formspree dashboard (free plan). If the constant is ever emptied, the form stops sending and visitors are directed to email instead.
 
 ## License
 
