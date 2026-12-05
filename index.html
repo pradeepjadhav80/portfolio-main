@@ -46,7 +46,7 @@
     integrity="sha384-KyZXEAg3QhqLMpG8r+8fhAXLRk2vvoC2f3B09zVXn8CA5QIVfZOJ3BCsw2P0p/We" crossorigin="anonymous" />
   <link rel="stylesheet" href="https://use.typekit.net/rrg4put.css" />
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=4" />
+  <link rel="stylesheet" href="css/main.css?v=5" />
   <link rel="stylesheet" href="css/projects.css?v=2" />
 </head>
 
@@ -135,7 +135,7 @@
             <a class="scroll noselect" onclick="toAbout()">Scroll Down</a>
           </div>
           <div class="img">
-            <img onContextMenu="return false;" class="intro-img" src="img/photo-intro.webp?v=2"
+            <img onContextMenu="return false;" class="intro-img" src="img/photo-intro.webp?v=3"
               alt="Pradeep Jadhav" decoding="async" />
             <script>
               // Fallback: if the portrait fails to load, drop the shattered mask so the
@@ -222,7 +222,7 @@
           <h6 class="section-title">My Bio</h6>
           <div class="bio">
             <div class="img">
-              <img loading="lazy" class="bio-img" src="./img/photo-bio.webp" alt="Pradeep Jadhav portrait" />
+              <img loading="lazy" class="bio-img" src="./img/photo-bio.webp?v=3" alt="Pradeep Jadhav portrait" />
             </div>
             <div class="text">
               <h2>
@@ -566,16 +566,30 @@
               <form id="contact-form" method="post">
                 <div class="form-group">
                   <label for="name">Full Name</label>
-                  <input type="text" name="fullName" class="form-control" id="name" placeholder="" required />
+                  <input type="text" name="fullName" class="form-control" id="name" placeholder="" maxlength="80"
+                    autocomplete="name" required />
                 </div>
                 <div class="form-group">
                   <label for="email">E-Mail Address</label>
-                  <input type="email" name="email" class="form-control" id="email" placeholder="" required />
+                  <input type="email" name="email" class="form-control" id="email" placeholder="" maxlength="120"
+                    autocomplete="email" required />
                 </div>
                 <div class="form-group">
-                  <label for="email">Message</label>
-                  <textarea title="message" class="form-control" name="message" id="Message" required></textarea>
+                  <label for="subject">Subject</label>
+                  <input type="text" name="subject" class="form-control" id="subject" placeholder="" maxlength="120"
+                    required />
                 </div>
+                <div class="form-group">
+                  <label for="Message">Message</label>
+                  <textarea title="message" class="form-control" name="message" id="Message" maxlength="2000"
+                    required></textarea>
+                </div>
+                <!-- Spam trap: hidden from people, filled in by bots. Submissions are dropped. -->
+                <div class="hp-field" aria-hidden="true">
+                  <label for="company-website">Leave this field empty</label>
+                  <input type="text" name="_gotcha" id="company-website" tabindex="-1" autocomplete="off" />
+                </div>
+                <input type="hidden" name="_subject" value="New message from your portfolio" />
                 <button type="submit" class="button btn-send-message noselect">
                   <i class="fa-solid fa-paper-plane fa-lg"></i>
                   Send Message
