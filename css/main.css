@@ -530,16 +530,12 @@ h6 {
 #intro .img img {
   width: 100%;
   position: relative;
-  -webkit-mask: url(../img/clip.webp);
-  mask: url(../img/clip.webp);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  /* mask-position defaults to 0% 0% (top left); pin it to the centre so the
-     shattered window always lands on the portrait instead of the top edge. */
-  -webkit-mask-position: center;
-  mask-position: center;
+  /* The shattered-window mask used to cut fragments out of the portrait
+     (clip.webp is 66% transparent and landscape, so it only ever covered a
+     band of the photo). The portrait is now a clean cut-out, so no mask is
+     applied and the photograph stays fully visible even without JS. */
+  -webkit-mask: none;
+  mask: none;
   border-radius: 4px;
   cursor: grab;
 }
