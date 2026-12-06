@@ -627,7 +627,7 @@ h6 {
   margin-bottom: 80px;
   margin-top: 30px;
   align-items: center;
-  justify-content: space-evenly;
+  justify-content: center;
   flex-wrap: wrap;
 }
 
@@ -654,6 +654,10 @@ h6 {
   background-color: rgb(200, 200, 200);
 }
 
+#skills .container .div-card:hover .skill-level {
+  opacity: 1;
+}
+
 #skills .container .div-card-item {
   position: absolute;
   width: 50px;
@@ -675,12 +679,23 @@ h6 {
   display: table;
   transition: opacity 0.4s;
   opacity: 0%;
-  font-size: 15px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+  /* wraps to two lines so it never spills out of the 80px card */
+  width: 60px;
+  text-align: center;
+  white-space: normal;
+  pointer-events: none;
+  margin: 0;
   z-index: 2;
-  color: #ffffff;
-  backdrop-filter: blur(2px);
-  padding-top: 25px;
-  padding-bottom: 25px;
+  /* the card turns light on hover, so the tooltip text has to be dark to read */
+  color: #222222;
+  /* blurs + mutes the logo directly behind the text so the 10px label stays legible */
+  -webkit-backdrop-filter: blur(3px) saturate(0.55);
+  backdrop-filter: blur(3px) saturate(0.55);
+  padding-top: 26px;
+  padding-bottom: 26px;
   padding-left: 10px;
   padding-right: 10px;
   top: 50%;
@@ -690,72 +705,74 @@ h6 {
 
 #skills .container .div-card span {
   position: relative;
-  display: table;
+  display: block;
+  width: 100px;
   color: #6e6e6e;
   font-size: 15px;
-  margin-top: 90px;
-  margin-left: auto;
-  margin-right: auto;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: break-word;
+  margin: 90px 0 0 -10px;
 }
 
 /*Icons - Programming Languages */
 
 #skills .container .div-card .java {
-  background-image: url("../img/icon/java.png");
+  background-image: url("../img/icon/skills/java.svg");
 }
 #skills .container .div-card .c-lang {
-  background-image: url("../img/icon/c-lang.png");
+  background-image: url("../img/icon/skills/c.svg");
 }
 #skills .container .div-card .cpp {
-  background-image: url("../img/icon/cpp.png");
+  background-image: url("../img/icon/skills/cplusplus.svg");
 }
 #skills .container .div-card .go-lang {
   background-image: url("../img/icon/go-lang.png");
 }
 #skills .container .div-card .js {
-  background-image: url("../img/icon/js.png");
+  background-image: url("../img/icon/skills/javascript.svg");
 }
 #skills .container .div-card .sql {
-  background-image: url("../img/icon/sql.png");
+  background-image: url("../img/icon/skills/sql.svg");
 }
 #skills .container .div-card .html {
-  background-image: url("../img/icon/html-5.png");
+  background-image: url("../img/icon/skills/html5.svg");
 }
 #skills .container .div-card .css {
-  background-image: url("../img/icon/css-3.png");
+  background-image: url("../img/icon/skills/css3.svg");
 }
 
 /*Icons - Databases & Tools */
 
 #skills .container .div-card .postgresql {
-  background-image: url("../img/icon/postgresql.png");
+  background-image: url("../img/icon/skills/postgresql.svg");
 }
 #skills .container .div-card .mysql {
-  background-image: url("../img/icon/mysql.png");
+  background-image: url("../img/icon/skills/mysql.svg");
 }
 #skills .container .div-card .mongodb {
   background-image: url("../img/icon/mongodb.png");
 }
 #skills .container .div-card .firebase {
-  background-image: url("../img/icon/firebase.png");
+  background-image: url("../img/icon/skills/firebase.svg");
 }
 #skills .container .div-card .docker {
   background-image: url("../img/icon/docker.png");
 }
 #skills .container .div-card .git {
-  background-image: url("../img/icon/git.png");
+  background-image: url("../img/icon/skills/git.svg");
 }
 
 /*Icons - Frameworks & Technologies */
 
 #skills .container .div-card .spring-boot {
-  background-image: url("../img/icon/spring-boot.png");
+  background-image: url("../img/icon/skills/spring.svg");
 }
 #skills .container .div-card .hibernate {
-  background-image: url("../img/icon/hibernate.png");
+  background-image: url("../img/icon/skills/hibernate.svg");
 }
 #skills .container .div-card .postman {
-  background-image: url("../img/icon/postman.png");
+  background-image: url("../img/icon/skills/postman.svg");
 }
 #skills .container .div-card .swagger {
   background-image: url("../img/icon/swagger.png");
@@ -788,19 +805,19 @@ h6 {
 /*Icons - IDEs & Editors */
 
 #skills .container .div-card .intellij {
-  background-image: url("../img/icon/intellij.png");
+  background-image: url("../img/icon/skills/intellij.svg");
 }
 #skills .container .div-card .eclipse {
-  background-image: url("../img/icon/eclipse.png");
+  background-image: url("../img/icon/skills/eclipse.svg");
 }
 #skills .container .div-card .vscode {
-  background-image: url("../img/icon/vscode.png");
+  background-image: url("../img/icon/skills/vscode.svg");
 }
 
 /*Icons - Design Patterns */
 
 #skills .container .div-card .singleton {
-  background-image: url("../img/icon/singleton.png");
+  background-image: url("../img/icon/skills/patterns.svg");
 }
 #skills .container .div-card .factory {
   background-image: url("../img/icon/factory.png");
@@ -809,52 +826,52 @@ h6 {
 /*Icons - Java Technologies, Core Concepts & Additional Tools */
 
 #skills .container .div-card .python {
-  background-image: url("../img/icon/python.svg");
+  background-image: url("../img/icon/skills/python.svg");
 }
 #skills .container .div-card .bootstrap {
-  background-image: url("../img/icon/bootstrap.svg");
+  background-image: url("../img/icon/skills/bootstrap.svg");
 }
 #skills .container .div-card .spring {
-  background-image: url("../img/icon/spring.svg");
+  background-image: url("../img/icon/skills/spring.svg");
 }
 #skills .container .div-card .flyway {
-  background-image: url("../img/icon/flyway.svg");
+  background-image: url("../img/icon/skills/flyway.svg");
 }
 #skills .container .div-card .github {
-  background-image: url("../img/icon/github.png");
+  background-image: url("../img/icon/skills/github.svg");
 }
 #skills .container .div-card .collections {
-  background-image: url("../img/icon/badge-collections.svg");
+  background-image: url("../img/icon/skills/java.svg");
 }
 #skills .container .div-card .jdbc {
-  background-image: url("../img/icon/badge-jdbc.svg");
+  background-image: url("../img/icon/skills/java.svg");
 }
 #skills .container .div-card .jsp {
-  background-image: url("../img/icon/badge-jsp.svg");
+  background-image: url("../img/icon/skills/tomcat.svg");
 }
 #skills .container .div-card .servlets {
-  background-image: url("../img/icon/badge-servlets.svg");
+  background-image: url("../img/icon/skills/tomcat.svg");
 }
 #skills .container .div-card .plsql {
-  background-image: url("../img/icon/badge-plsql.svg");
+  background-image: url("../img/icon/skills/oracle.svg");
 }
 #skills .container .div-card .oop {
-  background-image: url("../img/icon/badge-oop.svg");
+  background-image: url("../img/icon/skills/java.svg");
 }
 #skills .container .div-card .dsa {
-  background-image: url("../img/icon/badge-dsa.svg");
+  background-image: url("../img/icon/skills/dsa.svg");
 }
 #skills .container .div-card .threading {
-  background-image: url("../img/icon/badge-threading.svg");
+  background-image: url("../img/icon/skills/java.svg");
 }
 #skills .container .div-card .mvc {
-  background-image: url("../img/icon/badge-mvc.svg");
+  background-image: url("../img/icon/skills/spring.svg");
 }
 #skills .container .div-card .rest-api {
-  background-image: url("../img/icon/badge-rest.svg");
+  background-image: url("../img/icon/skills/openapi.svg");
 }
 #skills .container .div-card .debugging {
-  background-image: url("../img/icon/badge-debug.svg");
+  background-image: url("../img/icon/skills/debug.svg");
 }
 
 /* Profile icons - Achievements */
