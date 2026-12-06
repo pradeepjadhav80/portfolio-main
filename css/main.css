@@ -528,7 +528,9 @@ h6 {
 }
 
 #intro .img img {
-  width: 100%;
+  width: 320px;
+  max-width: 100%;
+  height: auto;
   position: relative;
   /* The shattered-window mask used to cut fragments out of the portrait
      (clip.webp is 66% transparent and landscape, so it only ever covered a
@@ -2229,5 +2231,15 @@ footer .support ul li a:hover {
 
   #bio .text {
     max-width: 715px;
+  }
+}
+
+/* Hero portrait on narrow screens: the column is full width there, so keep the
+   smaller 320px photograph centred instead of hugging the left edge. */
+@media (max-width: 991px) {
+  #intro .img img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
   }
 }
